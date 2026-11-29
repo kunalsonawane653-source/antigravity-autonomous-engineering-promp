@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI-Based Intelligent Library Management System</title>
+  <link rel="stylesheet" href="frontend/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="brand">
+        <div class="brand-icon">📚</div>
+        <div class="brand-text">
+          <h1>AI-Based Intelligent Library System</h1>
+          <p>Student: <strong>Lavanya Sonawane</strong> • MCA 1st Sem • Roll: <strong>146</strong></p>
+        </div>
+      </div>
+
+      <div class="user-profile">
+        <div>
+          <span style="font-size:0.85rem; font-weight:600;" id="user-name-display">Lavanya Sonawane</span>
+          <span class="role-badge" id="role-badge-display">STUDENT</span>
+        </div>
+        <select class="role-select" onchange="handleRoleChange(this.value)">
+          <option value="STUDENT">Switch Role: Student (Lavanya)</option>
+          <option value="LIBRARIAN">Switch Role: Librarian</option>
+          <option value="ADMIN">Switch Role: Admin</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-container">
+
+    <!-- KPI Metric Cards -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-icon icon-blue">📖</div>
+        <div class="metric-info">
+          <h3>Total Books</h3>
+          <div class="value" id="metric-total-books">0</div>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-icon icon-green">✅</div>
+        <div class="metric-info">
+          <h3>Available Copies</h3>
+          <div class="value" id="metric-avail-copies">0</div>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-icon icon-purple">🔄</div>
+        <div class="metric-info">
+          <h3>Active Loans</h3>
+          <div class="value" id="metric-active-loans">0</div>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-icon icon-amber">⚠️</div>
+        <div class="metric-info">
+          <h3>Unpaid Fines</h3>
+          <div class="value" id="metric-unpaid-fines">$0.00</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Recommendation Shelf (TF-IDF & Cosine Similarity) -->
+    <section class="ai-shelf">
+      <div class="ai-shelf-header">
+        <div style="display: flex; align-items: center; gap: 0.6rem;">
+          <span class="ai-badge">AI Recommender</span>
+          <h2 style="font-size: 1.15rem; font-weight: 700;">Curated for Your MCA Curriculum (TF-IDF & Cosine Similarity)</h2>
+        </div>
+        <span style="font-size: 0.75rem; color: #a5b4fc;">Vector space content filtering</span>
+      </div>
+      <div id="ai-recommendations-list" class="recommendations-scroll">
+        <!-- Dynamically rendered -->
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs">
+      <button id="btn-tab-catalog" class="tab-btn active" onclick="switchTab('catalog')">📚 Book Catalog</button>
+      <button id="btn-tab-issues" class="tab-btn" onclick="switchTab('issues')">⚡ Issue & Return Desk</button>
+      <button id="btn-tab-reservations" class="tab-btn" onclick="switchTab('reservations')">⏳ Reservations (FIFO)</button>
+      <button id="btn-tab-student" class="tab-btn" onclick="switchTab('student')">🎓 Student Portal</button>
+      <button id="btn-tab-audit" class="tab-btn" onclick="switchTab('audit')">🛡️ Audit Logs</button>
+    </nav>
+
+    <!-- Tab 1: Book Catalog -->
+    <div id="tab-pane-catalog" class="tab-pane">
+      <div class="catalog-controls">
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="catalog-search" placeholder="Search books by title, author, or ISBN...">
+        </div>
+        <select id="category-filter" class="filter-select">
+          <option value="ALL">All Categories</option>
+          <option value="Artificial Intelligence">Artificial Intelligence</option>
+          <option value="Software Engineering">Software Engineering</option>
+          <option value="Database Systems">Database Systems</option>
+          <option value="Data Structures & Algorithms">Data Structures & Algorithms</option>
+        </select>
+      </div>
+
+      <div id="books-catalog-grid" class="books-grid">
+        <!-- Dynamically populated -->
+      </div>
+    </div>
+
+    <!-- Tab 2: Issue & Return Desk -->
+    <div id="tab-pane-issues" class="tab-pane" style="display: none;">
+      <div class="card-panel">
+        <div class="section-header">
+          <h2 class="section-title">Active Book Circulation & Borrowing</h2>
+          <span style="font-size:0.8rem; color:var(--text-muted);">Borrow Limit: 3 books • Loan Duration: 14 Days</span>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Book Title</th>
+                <th>Barcode</th>
+                <th>Issue Date</th>
+                <th>Due Date</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="active-issues-tbody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 3: Reservations Queue -->
+    <div id="tab-pane-reservations" class="tab-pane" style="display: none;">
+      <div class="card-panel">
+        <div class="section-header">
+          <h2 class="section-title">Waitlist & Reservation Queue (FIFO)</h2>
+          <span style="font-size:0.8rem; color:#38bdf8;">Automatic 48-Hour Hold on Return</span>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Queue Position</th>
+                <th>Student</th>
+                <th>Book Title</th>
+                <th>Request Date</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="reservations-tbody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 4: Student Portal -->
+    <div id="tab-pane-student" class="tab-pane" style="display: none;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;">
+        <div class="card-panel">
+          <h2 class="section-title" style="margin-bottom: 1rem;">My Active Borrowings</h2>
+          <div id="student-loans-list">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <div class="card-panel">
+          <h2 class="section-title" style="margin-bottom: 1rem;">Overdue Fines & Balance</h2>
+          <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:1rem;">Policy: $2.00 fine per day overdue after 14-day borrowing period.</p>
+          <div id="student-fines-list">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 5: Audit Logs -->
+    <div id="tab-pane-audit" class="tab-pane" style="display: none;">
+      <div class="card-panel">
+        <div class="section-header">
+          <h2 class="section-title">System Audit Trails & Security Log</h2>
+          <span style="font-size:0.8rem; color:var(--text-muted);">Immutable audit recording</span>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Action</th>
+                <th>Performed By</th>
+                <th>Details</th>
+                <th>Timestamp</th>
+              </tr>
+            </thead>
+            <tbody id="audit-logs-tbody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Interactive AI Chat Assistant Widget -->
+  <button class="chat-widget-btn" onclick="toggleChatPanel()" title="Ask Gemini Library Assistant">
+    ✨
+  </button>
+
+  <div id="chat-panel" class="chat-panel" style="display: none;">
+    <div class="chat-header">
+      <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <span>🤖</span>
+        <div>
+          <h4 style="font-size: 0.9rem; font-weight: 700;">Library AI Assistant</h4>
+          <span style="font-size: 0.7rem; color: #34d399;">● Gemini Intelligent Model</span>
+        </div>
+      </div>
+      <button style="background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 1.2rem;" onclick="toggleChatPanel()">✕</button>
+    </div>
+
+    <div id="chat-body" class="chat-body">
+      <div class="chat-msg bot">
+        Hello Lavanya! I am your Intelligent Library Assistant. How can I assist you with catalog discovery or borrowing policies today?
+      </div>
+    </div>
+
+    <div class="chat-suggestions">
+      <button class="suggestion-chip" onclick="sendChatMessage('What are the borrowing rules and fines?')">Borrowing Rules?</button>
+      <button class="suggestion-chip" onclick="sendChatMessage('Recommend books for AI & Machine Learning')">AI Recommendations</button>
+      <button class="suggestion-chip" onclick="sendChatMessage('How does the reservation waitlist work?')">Waitlist FIFO</button>
+    </div>
+
+    <div class="chat-footer">
+      <input type="text" id="chat-input" placeholder="Ask about books, rules, or recommendations..." onkeypress="if(event.key==='Enter') sendChatMessage()">
+      <button class="btn" style="padding: 0.4rem 0.8rem;" onclick="sendChatMessage()">Send</button>
+    </div>
+  </div>
+
+  <script src="frontend/app.js"></script>
+</body>
+</html>
