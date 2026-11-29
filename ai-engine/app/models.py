@@ -48,3 +48,4 @@ class ChatResponse(BaseModel):
     response: str
     model: str
     suggested_actions: List[str] = []
+    recommended_books: List[dict] = []
