@@ -38,8 +38,11 @@ def main():
         ("backend/src/main/java/com/library/service/IssueService.java", "Issue Service Business Logic"),
         ("backend/src/main/java/com/library/service/ReturnService.java", "Return Service & Overdue Calc"),
         ("backend/src/main/java/com/library/service/AiIntegrationService.java", "AI Integration Bridge"),
+        ("backend/src/main/java/com/library/dto/ChatRequestDto.java", "Chat Request DTO"),
+        ("backend/src/main/java/com/library/dto/ChatResponseDto.java", "Chat Response DTO"),
         ("backend/src/test/java/com/library/BookServiceTest.java", "Java Unit Test - Book Service"),
         ("backend/src/test/java/com/library/IssueServiceTest.java", "Java Unit Test - Issue Service"),
+        ("backend/src/test/java/com/library/AiIntegrationServiceTest.java", "Java Unit Test - AI Service & Chat"),
 
         # AI Engine
         ("ai-engine/requirements.txt", "AI Engine Dependencies"),
