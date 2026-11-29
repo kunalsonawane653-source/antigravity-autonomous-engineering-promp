@@ -80,24 +80,115 @@ Keep your answers professional, helpful, and concise. Never fabricate availabili
 
     def _fallback_assistant_response(self, query: str) -> Dict[str, Any]:
         q_lower = query.lower()
-        if "fine" in q_lower or "due" in q_lower or "rule" in q_lower:
+        recommended_books = []
+        
+        if "fine" in q_lower or "due" in q_lower or "rule" in q_lower or "policy" in q_lower:
             ans = "Library Policy: Borrow duration is 14 days. Overdue fine is $2.00 per day. Students may borrow up to 3 books simultaneously. Unpaid fines must be cleared before issuing new titles."
-            actions = ["View My Fines", "Borrowing Rules"]
-        elif "recommend" in q_lower or "ai" in q_lower or "machine learning" in q_lower:
-            ans = "For AI & Machine Learning, I recommend 'Artificial Intelligence: A Modern Approach' by Russell & Norvig and 'Deep Learning' by Goodfellow. You can check availability directly in the catalog."
-            actions = ["View AI Books", "Reserve Copy"]
+            actions = ["View My Fines", "Borrowing Rules", "Browse Catalog"]
+        elif "clean code" in q_lower or "software engineering" in q_lower or "craftsmanship" in q_lower or "refactor" in q_lower:
+            ans = "For software engineering and craftsmanship, I recommend 'Clean Code' by Robert C. Martin and 'Designing Data-Intensive Applications' by Martin Kleppmann. They are essential for software architecture and clean design."
+            recommended_books = [
+                {
+                    "id": 2,
+                    "title": "Clean Code: A Handbook of Agile Software Craftsmanship",
+                    "author": "Robert C. Martin",
+                    "category": "Software Engineering",
+                    "score": 0.95,
+                    "shelfLocation": "Stack SE-02",
+                    "reason": "Covers readability, SOLID design principles, and refactoring techniques essential for software engineers."
+                },
+                {
+                    "id": 3,
+                    "title": "Designing Data-Intensive Applications",
+                    "author": "Martin Kleppmann",
+                    "category": "Database Systems",
+                    "score": 0.88,
+                    "shelfLocation": "Stack DB-03",
+                    "reason": "Exemplary architectural reference on reliability, scalability, and distributed software systems."
+                }
+            ]
+            actions = ["Reserve Clean Code", "View Software Engineering", "Check Shelf Locations"]
+        elif "database" in q_lower or "sql" in q_lower or "distributed" in q_lower or "storage" in q_lower:
+            ans = "For databases and data engineering, 'Designing Data-Intensive Applications' by Martin Kleppmann is the gold standard. It covers replication, partitioning, transactions, and modern stream architectures."
+            recommended_books = [
+                {
+                    "id": 3,
+                    "title": "Designing Data-Intensive Applications",
+                    "author": "Martin Kleppmann",
+                    "category": "Database Systems",
+                    "score": 0.98,
+                    "shelfLocation": "Stack DB-03",
+                    "reason": "Primary reference for distributed database architectures, ACID semantics, and high scalability."
+                }
+            ]
+            actions = ["Reserve DDIA", "View Database Catalog", "Find Similar Titles"]
+        elif "algorithm" in q_lower or "dsa" in q_lower or "clrs" in q_lower or "data structure" in q_lower or "exam" in q_lower:
+            ans = "For algorithms and data structures, 'Introduction to Algorithms (CLRS)' by Thomas H. Cormen is the most comprehensive textbook for your MCA 1st Semester curriculum and technical interviews."
+            recommended_books = [
+                {
+                    "id": 4,
+                    "title": "Introduction to Algorithms (CLRS)",
+                    "author": "Thomas H. Cormen",
+                    "category": "Data Structures & Algorithms",
+                    "score": 0.96,
+                    "shelfLocation": "Stack AL-04",
+                    "reason": "Core required textbook for MCA Semester 1 data structures, dynamic programming, and complexity analysis."
+                }
+            ]
+            actions = ["Reserve CLRS", "View Algorithms Section", "Check Loan Status"]
+        elif "ai" in q_lower or "machine learning" in q_lower or "deep learning" in q_lower or "neural" in q_lower or "recommend" in q_lower:
+            ans = "For AI & Machine Learning, I highly recommend 'Artificial Intelligence: A Modern Approach' by Russell & Norvig and 'Deep Learning' by Goodfellow & Bengio. Both provide strong theoretical depth and practical foundations."
+            recommended_books = [
+                {
+                    "id": 1,
+                    "title": "Artificial Intelligence: A Modern Approach",
+                    "author": "Stuart Russell & Peter Norvig",
+                    "category": "Artificial Intelligence",
+                    "score": 0.96,
+                    "shelfLocation": "Stack AI-01",
+                    "reason": "Comprehensive textbook covering intelligent agents, search, probabilistic reasoning, and ML foundations."
+                },
+                {
+                    "id": 5,
+                    "title": "Deep Learning and Neural Networks",
+                    "author": "Ian Goodfellow & Yoshua Bengio",
+                    "category": "Artificial Intelligence",
+                    "score": 0.93,
+                    "shelfLocation": "Stack AI-02",
+                    "reason": "Advanced exploration of neural networks, backpropagation, and transformer architectures."
+                }
+            ]
+            actions = ["Reserve AI Modern Approach", "View Deep Learning", "Browse AI Shelf"]
         elif "reserve" in q_lower or "waitlist" in q_lower:
             ans = "If all copies of a book are currently issued, you can join the FIFO reservation queue. When a copy is returned, it is automatically held for you for 48 hours."
             actions = ["Check Waitlist Queue", "Browse Catalog"]
-        elif "clean code" in q_lower or "software" in q_lower or "design" in q_lower:
-            ans = "For software engineering and architecture, check out 'Clean Code' by Robert C. Martin and 'Designing Data-Intensive Applications' by Martin Kleppmann."
-            actions = ["Search 'Clean Code'", "Search 'Data-Intensive'"]
         else:
-            ans = f"Hello! I am your Intelligent Library Assistant. I can help you search our catalog, check borrowing limits, calculate fines, or recommend textbooks for your MCA curriculum."
-            actions = ["Search Catalog", "View Recommendations", "Check Loan Status"]
+            ans = "Hello Lavanya! I am your AI Book Recommendation Assistant for MCA First Semester. Tell me what subject or technology you'd like to study (AI, Algorithms, Clean Code, or Databases), and I'll find the best books for you!"
+            recommended_books = [
+                {
+                    "id": 1,
+                    "title": "Artificial Intelligence: A Modern Approach",
+                    "author": "Stuart Russell & Peter Norvig",
+                    "category": "Artificial Intelligence",
+                    "score": 0.94,
+                    "shelfLocation": "Stack AI-01",
+                    "reason": "Matched with MCA 1st Sem core curriculum."
+                },
+                {
+                    "id": 4,
+                    "title": "Introduction to Algorithms (CLRS)",
+                    "author": "Thomas H. Cormen",
+                    "category": "Data Structures & Algorithms",
+                    "score": 0.91,
+                    "shelfLocation": "Stack AL-04",
+                    "reason": "Essential foundation for computational analysis."
+                }
+            ]
+            actions = ["Recommend AI Books", "Recommend Algorithms", "Recommend Clean Code"]
 
         return {
             "response": ans,
             "model": "Library-Assistant-Deterministic",
-            "suggested_actions": actions
+            "suggested_actions": actions,
+            "recommended_books": recommended_books
         }
