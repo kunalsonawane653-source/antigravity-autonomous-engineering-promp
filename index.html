@@ -125,6 +125,129 @@
       </div>
     </div>
 
+    <!-- Tab 2: AI Book Recommender Chatbot -->
+    <div id="tab-pane-advisor" class="tab-pane" style="display: none;">
+      <div class="advisor-grid">
+
+        <!-- Left Sidebar: Context & Discovery Controls -->
+        <div class="advisor-sidebar">
+
+          <!-- Current Student Context -->
+          <div class="advisor-context-box">
+            <div class="advisor-context-title">
+              <span>👤</span> Active Borrower Context
+            </div>
+            <div style="font-size:0.85rem; font-weight:600;" id="advisor-student-name">Lavanya Sonawane (Roll 146)</div>
+            <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">MCA • 1st Semester • Dept of Comp Apps</div>
+            <div style="margin-top:0.75rem; padding-top:0.75rem; border-top:1px solid rgba(255,255,255,0.08);">
+              <div style="font-size:0.72rem; color:#a5b4fc; text-transform:uppercase; font-weight:700;">Active Loan Match</div>
+              <div style="font-size:0.8rem; margin-top:2px;">📖 Artificial Intelligence: A Modern Approach</div>
+              <div style="font-size:0.7rem; color:#34d399; margin-top:2px;">● High Cosine Similarity focus: Neural Nets & AI Systems</div>
+            </div>
+          </div>
+
+          <!-- Quick Curated Topics -->
+          <div class="advisor-context-box">
+            <div class="advisor-context-title">
+              <span>⚡</span> Curated Syllabus Prompts
+            </div>
+            <div class="advisor-quick-list">
+              <button class="advisor-quick-btn" onclick="sendAdvisorPrompt('Recommend the top textbooks for MCA First Semester core subjects')">
+                <span>🎓</span> Top MCA 1st Sem Core Books
+              </button>
+              <button class="advisor-quick-btn" onclick="sendAdvisorPrompt('Recommend books for Deep Learning and Neural Networks')">
+                <span>🤖</span> Deep Learning & AI Systems
+              </button>
+              <button class="advisor-quick-btn" onclick="sendAdvisorPrompt('What should I read for Data Structures and Algorithms exam preparation?')">
+                <span>⚡</span> Algorithms & DSA (CLRS)
+              </button>
+              <button class="advisor-quick-btn" onclick="sendAdvisorPrompt('Recommend books on Clean Code, refactoring, and software engineering')">
+                <span>💻</span> Clean Code & Software Craft
+              </button>
+              <button class="advisor-quick-btn" onclick="sendAdvisorPrompt('Recommend distributed databases and scalable system design books')">
+                <span>🗄️</span> Distributed Databases & DDIA
+              </button>
+              <button class="advisor-quick-btn" onclick="sendAdvisorPrompt('Show me all books currently available in stack for immediate checkout')">
+                <span>✅</span> Available Now for Checkout
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Recommendation Finder / Filter -->
+          <div class="advisor-context-box">
+            <div class="advisor-context-title">
+              <span>🎯</span> Guided Recommendation Finder
+            </div>
+            <div style="display:flex; flex-direction:column; gap:0.6rem; margin-top:0.4rem;">
+              <div>
+                <label style="font-size:0.72rem; color:var(--text-muted); display:block; margin-bottom:3px;">Select Subject Interest</label>
+                <select id="advisor-pref-category" class="advisor-filter-select">
+                  <option value="ALL">Any MCA Topic</option>
+                  <option value="Artificial Intelligence">Artificial Intelligence</option>
+                  <option value="Software Engineering">Software Engineering</option>
+                  <option value="Database Systems">Database Systems</option>
+                  <option value="Data Structures & Algorithms">Data Structures & Algorithms</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size:0.72rem; color:var(--text-muted); display:block; margin-bottom:3px;">Course / Goal Level</label>
+                <select id="advisor-pref-level" class="advisor-filter-select">
+                  <option value="any">All Course Levels</option>
+                  <option value="beginner">Beginner Friendly & Foundations</option>
+                  <option value="core">MCA 1st Sem Exam Core</option>
+                  <option value="advanced">Advanced Systems & Research</option>
+                </select>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.5rem; margin-top:2px;">
+                <input type="checkbox" id="advisor-pref-available" style="cursor:pointer;" checked>
+                <label for="advisor-pref-available" style="font-size:0.75rem; color:#cbd5e1; cursor:pointer;">Only show available copies</label>
+              </div>
+              <button class="btn" style="width:100%; font-size:0.8rem; margin-top:0.25rem;" onclick="runGuidedRecommendation()">
+                🔍 Find Recommended Books
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Main Conversational Chatbot Window -->
+        <div class="advisor-chat-window">
+          <!-- Chat Header -->
+          <div class="advisor-chat-header">
+            <div>
+              <h3><span>🤖</span> AI Book Recommendation Advisor</h3>
+              <p style="font-size:0.72rem; color:#34d399; margin-top:2px;">● Gemini AI & TF-IDF Vector Space Content Recommender Active</p>
+            </div>
+            <div style="display:flex; gap:0.5rem; align-items:center;">
+              <span id="advisor-active-topic" class="category-tag" style="display:none; font-size:0.7rem;">Topic: AI</span>
+              <button class="btn btn-secondary" style="font-size:0.72rem; padding:0.3rem 0.6rem;" onclick="clearAdvisorChat()">🗑️ Clear</button>
+            </div>
+          </div>
+
+          <!-- Chat Body (Messages Thread) -->
+          <div id="advisor-chat-body" class="advisor-chat-body">
+            <!-- Messages rendered dynamically -->
+          </div>
+
+          <!-- Quick Suggestion Chips Bar -->
+          <div class="advisor-suggestions-bar">
+            <button class="suggestion-chip" onclick="sendAdvisorPrompt('Recommend books based on my active loan in AI')">📖 Match My Active Loan</button>
+            <button class="suggestion-chip" onclick="sendAdvisorPrompt('What is the best book for learning algorithms from scratch?')">⚡ Best Algorithms Book</button>
+            <button class="suggestion-chip" onclick="sendAdvisorPrompt('Recommend books similar to Clean Code')">💻 Similar to Clean Code</button>
+            <button class="suggestion-chip" onclick="sendAdvisorPrompt('Which database book is recommended for MCA?')">🗄️ Database Recommendation</button>
+            <button class="suggestion-chip" onclick="sendAdvisorPrompt('What are the borrowing rules and loan periods?')">📋 Borrowing Limits</button>
+          </div>
+
+          <!-- Chat Input Bar -->
+          <div class="advisor-input-bar">
+            <input type="text" id="advisor-chat-input" placeholder="Ask for book recommendations (e.g. 'Recommend ML books' or 'Suggest algo books for exam')..." onkeypress="if(event.key==='Enter') sendAdvisorMessage()">
+            <button class="btn" style="padding:0.6rem 1.25rem;" onclick="sendAdvisorMessage()">Send</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
     <!-- Tab 2: Issue & Return Desk -->
     <div id="tab-pane-issues" class="tab-pane" style="display: none;">
       <div class="card-panel">
@@ -238,26 +361,30 @@
         <span>🤖</span>
         <div>
           <h4 style="font-size: 0.9rem; font-weight: 700;">Library AI Assistant</h4>
-          <span style="font-size: 0.7rem; color: #34d399;">● Gemini Intelligent Model</span>
+          <span style="font-size: 0.7rem; color: #34d399;">● Gemini & Recommendation Model</span>
         </div>
       </div>
-      <button style="background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 1.2rem;" onclick="toggleChatPanel()">✕</button>
+      <div style="display: flex; align-items: center; gap: 0.4rem;">
+        <button class="btn btn-secondary" style="font-size: 0.7rem; padding: 0.2rem 0.5rem;" onclick="toggleChatPanel(); switchTab('advisor');" title="Open Fullscreen AI Advisor">⛶ Tab</button>
+        <button style="background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 1.2rem; line-height: 1;" onclick="toggleChatPanel()">✕</button>
+      </div>
     </div>
 
     <div id="chat-body" class="chat-body">
       <div class="chat-msg bot">
-        Hello Lavanya! I am your Intelligent Library Assistant. How can I assist you with catalog discovery or borrowing policies today?
+        Hello Lavanya! I am your AI Book Recommendation Assistant. Ask me for personalized textbook suggestions, subject guides, or borrowing rules.
       </div>
     </div>
 
     <div class="chat-suggestions">
-      <button class="suggestion-chip" onclick="sendChatMessage('What are the borrowing rules and fines?')">Borrowing Rules?</button>
-      <button class="suggestion-chip" onclick="sendChatMessage('Recommend books for AI & Machine Learning')">AI Recommendations</button>
-      <button class="suggestion-chip" onclick="sendChatMessage('How does the reservation waitlist work?')">Waitlist FIFO</button>
+      <button class="suggestion-chip" onclick="sendChatMessage('Recommend books for AI & Machine Learning')">🤖 AI Books</button>
+      <button class="suggestion-chip" onclick="sendChatMessage('Recommend books for Data Structures & Algorithms')">⚡ Algorithms (CLRS)</button>
+      <button class="suggestion-chip" onclick="sendChatMessage('Recommend books for software craftsmanship and clean code')">💻 Clean Code</button>
+      <button class="suggestion-chip" onclick="sendChatMessage('What are the borrowing rules and fines?')">📋 Rules & Fines</button>
     </div>
 
     <div class="chat-footer">
-      <input type="text" id="chat-input" placeholder="Ask about books, rules, or recommendations..." onkeypress="if(event.key==='Enter') sendChatMessage()">
+      <input type="text" id="chat-input" placeholder="Ask for book recommendations or library rules..." onkeypress="if(event.key==='Enter') sendChatMessage()">
       <button class="btn" style="padding: 0.4rem 0.8rem;" onclick="sendChatMessage()">Send</button>
     </div>
   </div>
