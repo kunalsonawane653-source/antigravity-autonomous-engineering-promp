@@ -64,6 +64,18 @@
       "created_at": "2026-11-29T08:29:00.073Z",
       "sender": "macOS",
       "is_cancelled": false
+    },
+    {
+      "id": "464ba04c-87fa-4f95-b2e6-c35fc8dcf70d",
+      "role": "user",
+      "content": "\" you add chatbot for book recommendation",
+      "status": "pending",
+      "model": "gemini-3.8-flash-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": null,
+      "created_at": "2026-11-29T11:38:51.373Z",
+      "sender": "ios",
+      "is_cancelled": false
     }
   ]
 }
