@@ -109,4 +109,99 @@ public class AiIntegrationService {
         res.setRecommendations(items.stream().limit(topN > 0 ? topN : 5).collect(Collectors.toList()));
         return res;
     }
+
+    public ChatResponseDto getChatResponse(ChatRequestDto request) {
+        String query = request.getQuery() != null ? request.getQuery() : "";
+        try {
+            Map<String, Object> payload = new HashMap<>();
+            payload.put("query", query);
+            payload.put("student_id", request.getStudentId());
+            payload.put("conversation_history", request.getConversationHistory());
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_JSON);
+            HttpEntity<Map<String, Object>> entity = new HttpEntity<>(payload, headers);
+
+            ResponseEntity<ChatResponseDto> response = restTemplate.exchange(
+                aiServiceUrl + "/api/ai/chat",
+                HttpMethod.POST,
+                entity,
+                ChatResponseDto.class
+            );
+
+            if (response.getStatusCode().is2xxSuccessful() && response.getBody() != null) {
+                return response.getBody();
+            }
+        } catch (Exception e) {
+            // Fallback to local intelligent assistant if FastAPI is offline
+        }
+
+        return fallbackChatResponse(query);
+    }
+
+    private ChatResponseDto fallbackChatResponse(String query) {
+        String q = query.toLowerCase();
+        ChatResponseDto dto = new ChatResponseDto();
+        dto.setModel("Library-Spring-Deterministic");
+        List<Map<String, Object>> recommended = new ArrayList<>();
+
+        if (q.contains("rule") || q.contains("fine") || q.contains("borrow") || q.contains("policy")) {
+            dto.setResponse("Library Policy: Borrow duration is 14 days. Overdue fines accrue at $2.00 per day. Students may borrow up to 3 books simultaneously.");
+            dto.setSuggestedActions(List.of("View My Fines", "Borrowing Rules", "Browse Catalog"));
+        } else if (q.contains("algorithm") || q.contains("dsa") || q.contains("clrs")) {
+            dto.setResponse("For algorithms and computational complexity, 'Introduction to Algorithms (CLRS)' by Thomas H. Cormen is the premier textbook recommended for MCA Semester 1.");
+            recommended.add(Map.of(
+                "id", 4L,
+                "title", "Introduction to Algorithms (CLRS)",
+                "author", "Thomas H. Cormen",
+                "category", "Data Structures & Algorithms",
+                "score", 0.96,
+                "shelfLocation", "Stack AL-04",
+                "reason", "Core textbook covering divide-and-conquer, dynamic programming, and greedy algorithms."
+            ));
+            dto.setRecommendedBooks(recommended);
+            dto.setSuggestedActions(List.of("Reserve CLRS", "View Algorithms", "Ask Follow-up"));
+        } else if (q.contains("clean code") || q.contains("software") || q.contains("architecture")) {
+            dto.setResponse("For software engineering, 'Clean Code' by Robert C. Martin provides essential principles on refactoring, testing, and readability.");
+            recommended.add(Map.of(
+                "id", 2L,
+                "title", "Clean Code: A Handbook of Agile Software Craftsmanship",
+                "author", "Robert C. Martin",
+                "category", "Software Engineering",
+                "score", 0.95,
+                "shelfLocation", "Stack SE-02",
+                "reason", "Covers SOLID principles, clean architecture, and practical refactoring habits."
+            ));
+            dto.setRecommendedBooks(recommended);
+            dto.setSuggestedActions(List.of("Reserve Clean Code", "View Software Engineering"));
+        } else if (q.contains("database") || q.contains("sql") || q.contains("distributed")) {
+            dto.setResponse("For database systems, 'Designing Data-Intensive Applications' by Martin Kleppmann provides unrivaled coverage of distributed transactions, replication, and storage engines.");
+            recommended.add(Map.of(
+                "id", 3L,
+                "title", "Designing Data-Intensive Applications",
+                "author", "Martin Kleppmann",
+                "category", "Database Systems",
+                "score", 0.97,
+                "shelfLocation", "Stack DB-03",
+                "reason", "Indispensable study on distributed data consistency, partitioning, and stream processing."
+            ));
+            dto.setRecommendedBooks(recommended);
+            dto.setSuggestedActions(List.of("Reserve DDIA", "Database Catalog"));
+        } else {
+            dto.setResponse("For AI and Machine Learning, I recommend 'Artificial Intelligence: A Modern Approach' by Russell & Norvig and 'Deep Learning' by Goodfellow & Bengio.");
+            recommended.add(Map.of(
+                "id", 1L,
+                "title", "Artificial Intelligence: A Modern Approach",
+                "author", "Stuart Russell & Peter Norvig",
+                "category", "Artificial Intelligence",
+                "score", 0.96,
+                "shelfLocation", "Stack AI-01",
+                "reason", "Standard textbook for intelligent systems and MCA curriculum."
+            ));
+            dto.setRecommendedBooks(recommended);
+            dto.setSuggestedActions(List.of("Reserve AI Book", "Recommend Algorithms", "View Catalog"));
+        }
+
+        return dto;
+    }
 }
