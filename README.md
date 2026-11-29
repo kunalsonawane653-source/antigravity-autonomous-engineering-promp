@@ -38,7 +38,12 @@
 
 1. **Curriculum-Aware Book Discovery:** Real-time catalog search filtering by title, ISBN, author, and categories tailored for MCA students.
 2. **AI Recommendation Engine:** Content-based recommendation system computing **TF-IDF vectors** and **Cosine Similarity** to match reading preferences and active loans.
-3. **Google Gemini Library Assistant:** Secure, mediated conversational assistant answering borrowing queries, syllabus reference requests, and catalog questions.
+3. **Conversational AI Book Recommendation Chatbot:**
+   - Dedicated **AI Book Advisor** navigation tab and synchronized floating AI Assistant widget.
+   - Natural language recommendation matching powered by **TF-IDF Vector Space & Google Gemini**.
+   - Embeds interactive **Book Recommendation Cards** inside conversation threads featuring similarity match scores (e.g., 96% Match), curriculum reasoning, and real-time stack inventory.
+   - One-click actions directly inside chat: **View in Catalog**, **Reserve Copy (FIFO)**, **Quick Issue**, and **More Like This**.
+   - Guided Recommendation Finder quiz supporting domain filtering, difficulty level, and available-only toggles.
 4. **Enforced Borrowing Rules:** Strict business logic enforcing:
    - Maximum **3 books** per student.
    - Standard **14-day loan term**.
