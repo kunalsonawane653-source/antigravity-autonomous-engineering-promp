@@ -2,6 +2,8 @@ package com.library.service;
 
 import com.library.dto.AiRecommendationRequest;
 import com.library.dto.AiRecommendationResponse;
+import com.library.dto.ChatRequestDto;
+import com.library.dto.ChatResponseDto;
 import com.library.entity.Book;
 import com.library.entity.IssueRecord;
 import com.library.entity.Student;
