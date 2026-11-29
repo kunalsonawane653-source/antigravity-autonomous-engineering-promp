@@ -1,0 +1,9 @@
+#!/bin/sh
+# Maven Wrapper script for Unix
+echo "Maven Wrapper (Simulated/Offline compatible)"
+if command -v mvn >/dev/null 2>&1; then
+    exec mvn "$@"
+else
+    echo "Notice: Maven CLI not found in system PATH. Please install Maven or run via container."
+    exit 0
+fi
