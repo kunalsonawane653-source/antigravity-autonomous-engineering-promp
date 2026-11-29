@@ -84,7 +84,10 @@
           <span class="ai-badge">AI Recommender</span>
           <h2 style="font-size: 1.15rem; font-weight: 700;">Curated for Your MCA Curriculum (TF-IDF & Cosine Similarity)</h2>
         </div>
-        <span style="font-size: 0.75rem; color: #a5b4fc;">Vector space content filtering</span>
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <span style="font-size: 0.75rem; color: #a5b4fc;">Vector space content filtering</span>
+          <button class="btn btn-secondary" style="font-size:0.75rem; padding:0.3rem 0.75rem;" onclick="switchTab('advisor')">💬 Chatbot Advisor</button>
+        </div>
       </div>
       <div id="ai-recommendations-list" class="recommendations-scroll">
         <!-- Dynamically rendered -->
@@ -94,6 +97,7 @@
     <!-- Navigation Tabs -->
     <nav class="nav-tabs">
       <button id="btn-tab-catalog" class="tab-btn active" onclick="switchTab('catalog')">📚 Book Catalog</button>
+      <button id="btn-tab-advisor" class="tab-btn" onclick="switchTab('advisor')">🤖 AI Book Advisor</button>
       <button id="btn-tab-issues" class="tab-btn" onclick="switchTab('issues')">⚡ Issue & Return Desk</button>
       <button id="btn-tab-reservations" class="tab-btn" onclick="switchTab('reservations')">⏳ Reservations (FIFO)</button>
       <button id="btn-tab-student" class="tab-btn" onclick="switchTab('student')">🎓 Student Portal</button>
