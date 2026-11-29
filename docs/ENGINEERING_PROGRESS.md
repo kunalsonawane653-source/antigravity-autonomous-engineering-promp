@@ -38,7 +38,9 @@ The repository now contains a complete, production-ready, full-stack architectur
 | **AI Recommendation** | TF-IDF Vectorizer | `VERIFIED` | Exact formula $tf \times (\ln((1+N)/(1+df)) + 1)$ with L2 normalization |
 | **AI Recommendation** | Cosine Similarity Engine | `VERIFIED` | Dot product of unit vectors, genre boosting, top-N ranking |
 | **AI Assistant** | Google Gemini Integration | `VERIFIED` | Secure environment variable handling, rate limit tolerance, fallback |
-| **AI Test Suite** | Recommender & Gemini Tests | `VERIFIED` | 10/10 Python unit tests executed and passed (0.003s) |
+| **AI Recommendation Chatbot** | Dedicated AI Book Advisor & Widget | `VERIFIED` | Multi-turn conversational recommendations, rich cards, direct reserve |
+| **AI Test Suite** | Recommender & Gemini Tests | `VERIFIED` | 12/12 Python unit tests executed and passed (0.005s) |
+| **Java AI Tests** | Spring Boot Chat & Recommendation | `VERIFIED` | AiIntegrationServiceTest passed with DTO validation |
 | **Frontend** | Responsive Web Interface | `VERIFIED` | Root `index.html` accessible via cloud web preview link |
 | **Frontend** | Role-Based Switching | `VERIFIED` | Toggle between Student (Lavanya), Librarian, and Admin views |
 | **Frontend** | Interactive Desk & FIFO Queue | `VERIFIED` | Real-time issue limit check, fine computation, queue allocation |
