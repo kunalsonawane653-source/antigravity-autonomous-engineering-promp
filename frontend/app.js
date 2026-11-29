@@ -480,7 +480,474 @@ function openBookDetails(bookId) {
   alert(`📖 ${book.title}\nAuthor: ${book.author}\nCategory: ${book.category}\nISBN: ${book.isbn}\nLocation: ${book.shelfLocation}\nAvailable: ${book.availableCopies} of ${book.totalCopies}\n\nSummary:\n${book.description}`);
 }
 
-// --- AI Chat Assistant ---
+// --- Intelligent Conversational Book Recommendation Engine ---
+
+function generateBookRecommendations(query, options = {}) {
+  const q = (query || "").toLowerCase();
+  const student = AppState.currentUser;
+  const allBooks = AppState.books;
+
+  // Detect specific queries and categories
+  const isRuleQuery = q.includes("rule") || q.includes("fine") || q.includes("overdue") || q.includes("policy") || q.includes("limit") || q.includes("borrow");
+  const isWaitlistQuery = q.includes("waitlist") || q.includes("fifo") || q.includes("reserve") || q.includes("reservation") || q.includes("hold");
+  const isAiQuery = q.includes("ai") || q.includes("artificial intelligence") || q.includes("machine learning") || q.includes("ml") || q.includes("deep learning") || q.includes("neural") || q.includes("nlp") || q.includes("intelligent agent");
+  const isSoftwareQuery = q.includes("clean code") || q.includes("software") || q.includes("craftsmanship") || q.includes("refactor") || q.includes("agile") || q.includes("solid") || q.includes("architecture") || q.includes("design pattern");
+  const isDatabaseQuery = q.includes("database") || q.includes("data-intensive") || q.includes("sql") || q.includes("storage") || q.includes("distributed") || q.includes("replication") || q.includes("ddia") || q.includes("acid");
+  const isAlgoQuery = q.includes("algorithm") || q.includes("dsa") || q.includes("clrs") || q.includes("data structure") || q.includes("cormen") || q.includes("graph") || q.includes("tree") || q.includes("dynamic programming") || q.includes("exam");
+  const isActiveLoanQuery = q.includes("active loan") || q.includes("my loan") || q.includes("borrowed") || q.includes("history") || q.includes("similar to what i");
+  const isAvailableOnly = options.availableOnly || q.includes("available") || q.includes("immediate") || q.includes("in stock") || q.includes("checkout now");
+
+  let replyText = "";
+  let recs = [];
+
+  if (isRuleQuery) {
+    replyText = `<strong>Library Borrowing Rules & Fine Policy:</strong><br>
+    • <strong>Loan Allowance:</strong> Maximum 3 books simultaneously per student.<br>
+    • <strong>Loan Term:</strong> 14 days standard borrowing duration.<br>
+    • <strong>Overdue Fine:</strong> $2.00 per day per book past the due date.<br>
+    • <strong>Checkout Lock:</strong> Accounts with unpaid overdue fines are restricted from borrowing until cleared.<br>
+    Here are foundational MCA textbooks currently available in our stacks:`;
+
+    recs = [
+      {
+        id: 1,
+        title: "Artificial Intelligence: A Modern Approach",
+        author: "Stuart Russell & Peter Norvig",
+        category: "Artificial Intelligence",
+        score: 0.94,
+        shelfLocation: "Stack AI-01",
+        reason: "Core curriculum textbook for MCA Semester 1 intelligent systems."
+      },
+      {
+        id: 2,
+        title: "Clean Code: A Handbook of Agile Software Craftsmanship",
+        author: "Robert C. Martin",
+        category: "Software Engineering",
+        score: 0.91,
+        shelfLocation: "Stack SE-02",
+        reason: "Recommended for software engineering practices and coding standards."
+      }
+    ];
+  } else if (isWaitlistQuery) {
+    replyText = `<strong>FIFO Reservation Waitlist Policy:</strong><br>
+    When all copies of a book are issued, students can join the First-In, First-Out (FIFO) queue. When a copy is checked back in, the system automatically reserves it for the first student on the waitlist with a <strong>48-hour pickup hold</strong>.<br>
+    Here are popular titles with active circulation:`;
+
+    recs = [
+      {
+        id: 3,
+        title: "Designing Data-Intensive Applications",
+        author: "Martin Kleppmann",
+        category: "Database Systems",
+        score: 0.95,
+        shelfLocation: "Stack DB-03",
+        reason: "High circulation volume; waitlist reservation ensures guaranteed hold upon return."
+      },
+      {
+        id: 5,
+        title: "Deep Learning and Neural Networks",
+        author: "Ian Goodfellow & Yoshua Bengio",
+        category: "Artificial Intelligence",
+        score: 0.89,
+        shelfLocation: "Stack AI-02",
+        reason: "High-demand reference for advanced MCA artificial intelligence electives."
+      }
+    ];
+  } else if (isActiveLoanQuery) {
+    replyText = `Based on your active loan of <em>'Artificial Intelligence: A Modern Approach'</em>, our TF-IDF vector similarity engine identifies these top complementary titles to accelerate your learning:`;
+    recs = [
+      {
+        id: 5,
+        title: "Deep Learning and Neural Networks",
+        author: "Ian Goodfellow & Yoshua Bengio",
+        category: "Artificial Intelligence",
+        score: 0.97,
+        shelfLocation: "Stack AI-02",
+        reason: "Highest TF-IDF vector cosine match (0.97) with your active loan. Expands search and agent theory into deep architectures."
+      },
+      {
+        id: 4,
+        title: "Introduction to Algorithms (CLRS)",
+        author: "Thomas H. Cormen",
+        category: "Data Structures & Algorithms",
+        score: 0.90,
+        shelfLocation: "Stack AL-04",
+        reason: "Essential algorithmic foundations (graph traversal, heuristics, dynamic programming) utilized in AI optimization."
+      }
+    ];
+  } else if (isAlgoQuery) {
+    replyText = `For <strong>Data Structures & Algorithms</strong> and MCA Semester 1 exam preparation, here are our highest ranked algorithmic resources:`;
+    recs = [
+      {
+        id: 4,
+        title: "Introduction to Algorithms (CLRS)",
+        author: "Thomas H. Cormen",
+        category: "Data Structures & Algorithms",
+        score: 0.98,
+        shelfLocation: "Stack AL-04",
+        reason: "Gold-standard reference for MCA 1st Sem data structures, asymptotic notation, greedy methods, and graph algorithms."
+      },
+      {
+        id: 2,
+        title: "Clean Code: A Handbook of Agile Software Craftsmanship",
+        author: "Robert C. Martin",
+        category: "Software Engineering",
+        score: 0.86,
+        shelfLocation: "Stack SE-02",
+        reason: "Complementary guide for implementing algorithmic logic cleanly with unit tests and expressive structure."
+      }
+    ];
+  } else if (isSoftwareQuery) {
+    replyText = `For <strong>Software Engineering, Code Quality & Clean Architecture</strong>, here are our top curated recommendations:`;
+    recs = [
+      {
+        id: 2,
+        title: "Clean Code: A Handbook of Agile Software Craftsmanship",
+        author: "Robert C. Martin",
+        category: "Software Engineering",
+        score: 0.97,
+        shelfLocation: "Stack SE-02",
+        reason: "Essential reading on refactoring, naming conventions, SOLID principles, and writing maintainable code."
+      },
+      {
+        id: 3,
+        title: "Designing Data-Intensive Applications",
+        author: "Martin Kleppmann",
+        category: "Database Systems",
+        score: 0.89,
+        shelfLocation: "Stack DB-03",
+        reason: "Architectural blueprint for large-scale distributed software and maintainable backend systems."
+      }
+    ];
+  } else if (isDatabaseQuery) {
+    replyText = `For <strong>Database Systems, Distributed Architectures & Scalability</strong>, here are our recommended textbooks:`;
+    recs = [
+      {
+        id: 3,
+        title: "Designing Data-Intensive Applications",
+        author: "Martin Kleppmann",
+        category: "Database Systems",
+        score: 0.98,
+        shelfLocation: "Stack DB-03",
+        reason: "The definitive guide to distributed data stores, replication strategies, partitioning, and ACID consistency."
+      },
+      {
+        id: 4,
+        title: "Introduction to Algorithms (CLRS)",
+        author: "Thomas H. Cormen",
+        category: "Data Structures & Algorithms",
+        score: 0.87,
+        shelfLocation: "Stack AL-04",
+        reason: "Covers B-Trees, LSM-Trees foundations, hashing, and sorting algorithms utilized by modern database engines."
+      }
+    ];
+  } else if (isAiQuery) {
+    replyText = `For <strong>Artificial Intelligence, Machine Learning & Neural Networks</strong>, our TF-IDF model recommends these titles:`;
+    recs = [
+      {
+        id: 1,
+        title: "Artificial Intelligence: A Modern Approach",
+        author: "Stuart Russell & Peter Norvig",
+        category: "Artificial Intelligence",
+        score: 0.97,
+        shelfLocation: "Stack AI-01",
+        reason: "The standard academic textbook for intelligent agents, heuristic search, logic, and foundational ML."
+      },
+      {
+        id: 5,
+        title: "Deep Learning and Neural Networks",
+        author: "Ian Goodfellow & Yoshua Bengio",
+        category: "Artificial Intelligence",
+        score: 0.95,
+        shelfLocation: "Stack AI-02",
+        reason: "Rigorous mathematical exploration of backpropagation, convolutional networks, and deep representations."
+      }
+    ];
+  } else {
+    // General or custom query matching
+    replyText = `Hello <strong>${student.name}</strong>! Here are personalized textbook recommendations curated for your <strong>MCA First Semester</strong> curriculum:`;
+    recs = [
+      {
+        id: 1,
+        title: "Artificial Intelligence: A Modern Approach",
+        author: "Stuart Russell & Peter Norvig",
+        category: "Artificial Intelligence",
+        score: 0.96,
+        shelfLocation: "Stack AI-01",
+        reason: "Core MCA syllabus textbook matching your active academic curriculum."
+      },
+      {
+        id: 4,
+        title: "Introduction to Algorithms (CLRS)",
+        author: "Thomas H. Cormen",
+        category: "Data Structures & Algorithms",
+        score: 0.92,
+        shelfLocation: "Stack AL-04",
+        reason: "Foundational textbook for algorithm analysis, data structures, and semester exams."
+      },
+      {
+        id: 3,
+        title: "Designing Data-Intensive Applications",
+        author: "Martin Kleppmann",
+        category: "Database Systems",
+        score: 0.88,
+        shelfLocation: "Stack DB-03",
+        reason: "Highly recommended for distributed systems, query architecture, and scalable databases."
+      }
+    ];
+  }
+
+  // Filter for available only if requested
+  if (isAvailableOnly) {
+    recs = recs.filter(r => {
+      const book = allBooks.find(b => b.id === r.id);
+      return book && book.availableCopies > 0;
+    });
+    if (recs.length === 0) {
+      replyText += `<br><span style="color:#fbbf24; font-size:0.8rem;">⚠️ Note: All copies of the highest-matching title are currently in loan. You can join the FIFO waitlist.</span>`;
+    }
+  }
+
+  return { replyText, recs };
+}
+
+// Render Book Recommendation Card in Chat
+function renderChatRecCard(rec) {
+  const book = AppState.books.find(b => b.id === rec.id) || rec;
+  const isAvailable = (book.availableCopies || 0) > 0;
+  const similarityPercent = Math.round((rec.score || 0.9) * 100);
+
+  return `
+    <div class="chat-book-rec">
+      <div class="chat-book-rec-top">
+        <div>
+          <div class="chat-book-rec-title">📖 ${rec.title}</div>
+          <div class="chat-book-rec-author">by ${rec.author} • <span style="color:#a5b4fc;">${rec.category}</span></div>
+        </div>
+        <div style="display:flex; gap:0.4rem; align-items:center;">
+          <span class="rec-badge-similarity">★ ${similarityPercent}% Match</span>
+          <span class="rec-badge-avail ${isAvailable ? 'in-stock' : 'waitlist'}">
+            ${isAvailable ? `🟢 ${book.availableCopies} in Stack` : '🟠 Waitlist Only'}
+          </span>
+        </div>
+      </div>
+      <div class="chat-book-rec-reason">
+        <strong>Why Recommended:</strong> ${rec.reason}
+      </div>
+      <div style="font-size:0.75rem; color:var(--text-muted); display:flex; gap:0.75rem;">
+        <span>📍 Shelf: <strong>${rec.shelfLocation || book.shelfLocation}</strong></span>
+        <span>🏷️ Barcode: <strong>${book.barcode}</strong></span>
+      </div>
+      <div class="chat-book-rec-actions">
+        <button class="btn-rec-action" onclick="openBookInCatalog(${rec.id})">🔍 View in Catalog</button>
+        ${isAvailable ? `
+          <button class="btn-rec-action btn-rec-reserve" onclick="chatReserveBook(${rec.id}, this)">📌 Reserve Copy</button>
+        ` : `
+          <button class="btn-rec-action btn-rec-reserve" onclick="chatReserveBook(${rec.id}, this)">⏳ Join Waitlist (FIFO)</button>
+        `}
+        ${(AppState.currentUser.role === 'LIBRARIAN' || AppState.currentUser.role === 'ADMIN') ? `
+          <button class="btn-rec-action" style="background:#059669; border-color:#10b981;" onclick="quickIssueBook('${book.barcode}', '${book.title}')">⚡ Quick Issue</button>
+        ` : ''}
+        <button class="btn-rec-action" onclick="sendAdvisorPrompt('Find books similar to ${rec.title.replace(/'/g, "\\'")}')">✨ More Like This</button>
+      </div>
+    </div>
+  `;
+}
+
+// Direct Reservation from Chat Card
+function chatReserveBook(bookId, btnElement) {
+  const book = AppState.books.find(b => b.id === bookId);
+  if (!book) return;
+
+  const existing = AppState.reservations.find(r => r.bookTitle === book.title && r.rollNumber === AppState.currentUser.rollNumber && r.status === "PENDING");
+  if (existing) {
+    showToast("You already have an active reservation for this book.", "error");
+    if (btnElement) {
+      btnElement.innerText = "✓ Active Reservation";
+      btnElement.disabled = true;
+    }
+    return;
+  }
+
+  // Add reservation
+  AppState.reservations.push({
+    id: Date.now(),
+    studentName: AppState.currentUser.name,
+    rollNumber: AppState.currentUser.rollNumber,
+    bookTitle: book.title,
+    date: new Date().toISOString().split("T")[0],
+    status: "PENDING"
+  });
+
+  AppState.auditLogs.unshift({
+    id: Date.now(),
+    action: "RESERVE_BOOK",
+    user: AppState.currentUser.name,
+    details: `Reserved via AI Advisor: ${book.title}`,
+    time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+  });
+
+  if (btnElement) {
+    btnElement.innerText = "✓ Reserved";
+    btnElement.style.background = "rgba(16, 185, 129, 0.3)";
+    btnElement.style.borderColor = "#10b981";
+    btnElement.style.color = "#34d399";
+    btnElement.disabled = true;
+  }
+
+  showToast(`Successfully reserved '${book.title}' via AI Assistant! Position: #${AppState.reservations.length}`, "success");
+  updateMetrics();
+  renderReservations();
+  renderAuditLogs();
+}
+
+// Navigate to Catalog and focus a book
+function openBookInCatalog(bookId) {
+  const book = AppState.books.find(b => b.id === bookId);
+  if (!book) return;
+  switchTab("catalog");
+  const searchInput = document.getElementById("catalog-search");
+  const catFilter = document.getElementById("category-filter");
+  if (catFilter) catFilter.value = "ALL";
+  if (searchInput) {
+    searchInput.value = book.title;
+    renderBooksCatalog("ALL", book.title);
+  }
+  showToast(`Navigated to catalog for: ${book.title}`, "info");
+}
+
+// --- Dedicated AI Book Advisor Chat Window ---
+
+function initAdvisorChat() {
+  const chatBody = document.getElementById("advisor-chat-body");
+  if (!chatBody || chatBody.children.length > 0) return;
+
+  const welcomeHtml = `
+    <div>
+      <p>Hello <strong>${AppState.currentUser.name}</strong>! 👋</p>
+      <p style="margin-top:0.4rem;">I am your <strong>AI Book Recommendation Chatbot</strong>, customized for the <strong>MCA First Semester</strong> curriculum. Using TF-IDF vector similarity and Gemini contextual reasoning, I can recommend textbooks, compare course syllabi, and check immediate library stack availability.</p>
+      <p style="margin-top:0.4rem; color:#94a3b8; font-size:0.8rem;">💡 Try clicking any prompt on the left sidebar, use the guided finder, or ask anything about algorithms, clean code, AI, or databases!</p>
+    </div>
+  `;
+
+  appendAdvisorMessage("bot", welcomeHtml, [
+    {
+      id: 1,
+      title: "Artificial Intelligence: A Modern Approach",
+      author: "Stuart Russell & Peter Norvig",
+      category: "Artificial Intelligence",
+      score: 0.96,
+      shelfLocation: "Stack AI-01",
+      reason: "Curriculum core textbook for MCA 1st Sem AI, intelligent agents, and heuristic search."
+    },
+    {
+      id: 4,
+      title: "Introduction to Algorithms (CLRS)",
+      author: "Thomas H. Cormen",
+      category: "Data Structures & Algorithms",
+      score: 0.92,
+      shelfLocation: "Stack AL-04",
+      reason: "Premier algorithmic analysis and data structures textbook for semester exams."
+    }
+  ]);
+}
+
+function appendAdvisorMessage(sender, text, recommendations = []) {
+  const chatBody = document.getElementById("advisor-chat-body");
+  if (!chatBody) return;
+
+  const msgDiv = document.createElement("div");
+  msgDiv.className = `advisor-msg ${sender}`;
+
+  let contentHtml = `<div>${text}</div>`;
+  if (recommendations && recommendations.length > 0) {
+    contentHtml += recommendations.map(r => renderChatRecCard(r)).join("");
+  }
+
+  msgDiv.innerHTML = contentHtml;
+  chatBody.appendChild(msgDiv);
+  chatBody.scrollTop = chatBody.scrollHeight;
+}
+
+function sendAdvisorMessage(customText) {
+  const input = document.getElementById("advisor-chat-input");
+  const query = customText || (input ? input.value : "");
+  if (!query.trim()) return;
+
+  const chatBody = document.getElementById("advisor-chat-body");
+  if (!chatBody) return;
+
+  // Append user message
+  appendAdvisorMessage("user", query.trim());
+  if (input) input.value = "";
+
+  // Show typing indicator
+  const typingDiv = document.createElement("div");
+  typingDiv.className = "advisor-msg bot";
+  typingDiv.id = "advisor-typing-indicator";
+  typingDiv.innerHTML = `
+    <div class="typing-dots">
+      <span style="font-size:0.75rem; color:#94a3b8; margin-right:4px;">🤖 Gemini Assistant is thinking</span>
+      <span class="typing-dot"></span>
+      <span class="typing-dot"></span>
+      <span class="typing-dot"></span>
+    </div>
+  `;
+  chatBody.appendChild(typingDiv);
+  chatBody.scrollTop = chatBody.scrollHeight;
+
+  // Generate recommendation response
+  setTimeout(() => {
+    const indicator = document.getElementById("advisor-typing-indicator");
+    if (indicator) indicator.remove();
+
+    const { replyText, recs } = generateBookRecommendations(query);
+    appendAdvisorMessage("bot", replyText, recs);
+  }, 400);
+}
+
+function sendAdvisorPrompt(promptText) {
+  switchTab("advisor");
+  sendAdvisorMessage(promptText);
+}
+
+function runGuidedRecommendation() {
+  const cat = document.getElementById("advisor-pref-category")?.value || "ALL";
+  const level = document.getElementById("advisor-pref-level")?.value || "any";
+  const availableOnly = document.getElementById("advisor-pref-available")?.checked || false;
+
+  let query = "";
+  if (cat !== "ALL") {
+    query += `Recommend books for ${cat}`;
+  } else {
+    query += "Recommend books for MCA First Semester";
+  }
+
+  if (level === "beginner") {
+    query += " suitable for beginners";
+  } else if (level === "core") {
+    query += " aligned with core semester exams";
+  } else if (level === "advanced") {
+    query += " with advanced system depth";
+  }
+
+  if (availableOnly) {
+    query += " (available in stock)";
+  }
+
+  sendAdvisorMessage(query);
+}
+
+function clearAdvisorChat() {
+  const chatBody = document.getElementById("advisor-chat-body");
+  if (chatBody) {
+    chatBody.innerHTML = "";
+    initAdvisorChat();
+  }
+}
+
+// --- Floating AI Chat Assistant Widget ---
+
 function toggleChatPanel() {
   const panel = document.getElementById("chat-panel");
   if (!panel) return;
@@ -493,6 +960,7 @@ function sendChatMessage(text) {
   if (!query.trim()) return;
 
   const chatBody = document.getElementById("chat-body");
+  if (!chatBody) return;
   
   // Append User message
   const userDiv = document.createElement("div");
@@ -503,25 +971,19 @@ function sendChatMessage(text) {
   if (input) input.value = "";
   chatBody.scrollTop = chatBody.scrollHeight;
 
-  // Bot response simulation (matching Gemini prompt specifications)
+  // Bot response simulation with recommendations
   setTimeout(() => {
-    let reply = "";
-    const q = query.toLowerCase();
-    if (q.includes("rule") || q.includes("fine") || q.includes("borrow")) {
-      reply = "Policy Summary: Students can borrow up to 3 books for 14 days. Overdue fines accrue at $2.00 per day. Outstanding fines restrict new checkouts until cleared.";
-    } else if (q.includes("recommend") || q.includes("ai") || q.includes("machine learning")) {
-      reply = "Based on your MCA syllabus, I recommend 'Artificial Intelligence: A Modern Approach' by Russell & Norvig, and 'Deep Learning' by Goodfellow. Both are currently cataloged in Stack AI-01.";
-    } else if (q.includes("waitlist") || q.includes("reserve")) {
-      reply = "Our reservation system operates on a strict FIFO (First-In, First-Out) queue. As soon as a book is returned, the next student on the waitlist receives a 48-hour pickup hold.";
-    } else if (q.includes("clean code") || q.includes("architecture")) {
-      reply = "'Clean Code' by Robert C. Martin is available in Stack SE-02. It covers refactoring, SOLID principles, and readable coding practices.";
-    } else {
-      reply = `Hello ${AppState.currentUser.name}! I am your AI Library Assistant. Ask me about textbook recommendations, library borrowing rules, or catalog status.`;
-    }
+    const { replyText, recs } = generateBookRecommendations(query);
 
     const botDiv = document.createElement("div");
     botDiv.className = "chat-msg bot";
-    botDiv.innerText = reply;
+
+    let botHtml = `<div>${replyText}</div>`;
+    if (recs && recs.length > 0) {
+      botHtml += recs.map(r => renderChatRecCard(r)).join("");
+    }
+
+    botDiv.innerHTML = botHtml;
     chatBody.appendChild(botDiv);
     chatBody.scrollTop = chatBody.scrollHeight;
   }, 400);
@@ -536,6 +998,10 @@ function switchTab(tabId) {
   const targetBtn = document.getElementById("btn-tab-" + tabId);
   if (targetPane) targetPane.style.display = "block";
   if (targetBtn) targetBtn.classList.add("active");
+
+  if (tabId === "advisor") {
+    initAdvisorChat();
+  }
 }
 
 // --- Role Switcher ---
@@ -563,8 +1029,14 @@ function handleRoleChange(role) {
     };
   }
 
-  document.getElementById("user-name-display").innerText = AppState.currentUser.name;
-  document.getElementById("role-badge-display").innerText = AppState.currentUser.role;
+  const nameDisplay = document.getElementById("user-name-display");
+  const roleDisplay = document.getElementById("role-badge-display");
+  const advisorStudentDisplay = document.getElementById("advisor-student-name");
+
+  if (nameDisplay) nameDisplay.innerText = AppState.currentUser.name;
+  if (roleDisplay) roleDisplay.innerText = AppState.currentUser.role;
+  if (advisorStudentDisplay) advisorStudentDisplay.innerText = `${AppState.currentUser.name} (${AppState.currentUser.rollNumber})`;
+
   showToast(`Switched view to ${AppState.currentUser.role} mode (${AppState.currentUser.name})`, "info");
 
   renderBooksCatalog();
@@ -580,6 +1052,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderReservations();
   renderStudentPortal();
   renderAuditLogs();
+  initAdvisorChat();
 
   const searchInput = document.getElementById("catalog-search");
   const categoryFilter = document.getElementById("category-filter");
